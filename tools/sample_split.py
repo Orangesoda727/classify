@@ -3,18 +3,12 @@
 """
 按 class_id 从训练集抽取指定比例样本，val/test 保持不变。
 
-你的数据已经按 M1/M2/M3/M4 分成独立 CSV，所以这里不再按 stage 分组；
-stage 只作为 CSV 里的保留字段原样输出。
-
-用法示例：
 python tools/sample_split_by_class_ratio.py \
   --csvs splits/M1_split_drop_columns.csv splits/M2_split_drop_columns.csv splits/M3_split_drop_columns.csv splits/M4_split_drop_columns.csv \
   --ratios 0.1 0.2 0.5 \
   --out_dir splits_ratio \
   --seed 42
 
-训练示例：
-python train.py --csv_path splits_ratio/M1_split_drop_columns_ratio10.csv --backbone usfm
 """
 
 import argparse
