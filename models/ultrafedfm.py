@@ -1,11 +1,5 @@
 # -*- coding: utf-8 -*-
-"""UltraFedFM backbone adapter — ViT-Huge/14 (MAE-pretrained, federated learning).
 
-Paper: "From pretraining to privacy: federated ultrasound foundation model"
-       (npj Digital Medicine, 2025)
-Architecture: timm ViT-H/14, embed_dim=1280, depth=32, num_heads=16, patch_size=14
-Note: --ultrafedfm_weight is required for UltraFedFM comparison.
-"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -100,10 +94,10 @@ class UltraFedFMFeatureBackbone(nn.Module):
             "vit_huge_patch14_224",
             pretrained=False,
             img_size=224,
-            patch_size=14,
-            embed_dim=1280,
-            depth=32,
-            num_heads=16,
+            patch_size=16,
+            embed_dim=768,
+            depth=12,
+            num_heads=12,
         )
 
         self.load_info = None
